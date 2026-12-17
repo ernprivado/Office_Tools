@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>WaterMaker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>WaterMaker</h1>
+
+    <section class="card">
+      <label class="field">
+        <span>1. Photo or PDF</span>
+        <input id="file" type="file" accept="image/*,application/pdf,.pdf" />
+      </label>
+      <p id="fileInfo" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <label class="field">
+        <span>2. Watermark text</span>
+        <input id="text" type="text" placeholder="e.g. CONFIDENTIAL" maxlength="80" />
+      </label>
+    </section>
+
+    <section class="card">
+      <span class="label">3. Style</span>
+      <div class="seg" id="mode">
+        <button data-value="tiled" class="on">Repeat diagonally</button>
+        <button data-value="single">Single, centered</button>
+      </div>
+
+      <span class="label">Opacity</span>
+      <div class="seg" id="opacity">
+        <button data-value="light">Very light</button>
+        <button data-value="mid" class="on">Medium</button>
+        <button data-value="heavy">Heavy</button>
+      </div>
+
+      <span class="label">Color</span>
+      <div class="seg" id="color">
+        <button data-value="#808080" class="on"><i style="background:#808080"></i>Gray</button>
+        <button data-value="#000000"><i style="background:#000"></i>Black</button>
+        <button data-value="#d32f2f"><i style="background:#d32f2f"></i>Red</button>
+        <button data-value="#1565c0"><i style="background:#1565c0"></i>Blue</button>
+      </div>
+    </section>
+
+    <section class="card preview-card">
+      <span class="label">Preview <small id="previewNote"></small></span>
+      <canvas id="preview" width="10" height="10"></canvas>
+    </section>
+
+    <button id="save" class="primary" disabled>Save watermarked file</button>
+    <p id="status" class="hint" role="status"></p>
+  </main>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="watermark.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
